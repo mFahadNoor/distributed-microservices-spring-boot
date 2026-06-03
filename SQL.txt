@@ -1,0 +1,18 @@
+create table mission(
+	id integer primary key auto_increment,
+    location varchar(50),
+    objective varchar(50),
+    threat varchar(50)
+);
+create table Avengers(
+	id integer primary key auto_increment, 
+	name varchar(50), 
+    alias varchar(50), 
+    power varchar(50)
+);
+create table mission_avenger(
+	mission_id integer,
+    avenger_id integer,
+    foreign key (mission_id) references mission(id),
+    foreign key (avenger_id) references avengers(id)
+);
